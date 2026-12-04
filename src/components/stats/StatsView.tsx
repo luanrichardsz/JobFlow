@@ -12,6 +12,7 @@ export const StatsView: React.FC = () => {
     let inReview = 0;
     let interview = 0;
     let test = 0;
+    let awaitingFeedback = 0;
     let offer = 0;
     let hired = 0;
     let rejected = 0;
@@ -22,6 +23,7 @@ export const StatsView: React.FC = () => {
       if (app.status === 'em_analise') inReview++;
       if (app.status === 'entrevista') interview++;
       if (app.status === 'teste_tecnico') test++;
+      if (app.status === 'aguardando_feedback') awaitingFeedback++;
       if (app.status === 'proposta') offer++;
       if (app.status === 'aprovado') hired++;
       if (app.status === 'reprovado') rejected++;
@@ -35,6 +37,10 @@ export const StatsView: React.FC = () => {
 
     const reachedTest = applications.filter((a) =>
       ['teste_tecnico', 'aguardando_feedback', 'proposta', 'aprovado'].includes(a.status)
+    ).length;
+
+    const reachedAwaitingFeedback = applications.filter((a) =>
+      ['aguardando_feedback', 'proposta', 'aprovado'].includes(a.status)
     ).length;
 
     const reachedOffer = applications.filter((a) =>
@@ -55,6 +61,8 @@ export const StatsView: React.FC = () => {
       inReview,
       reachedInterview,
       reachedTest,
+      awaitingFeedback,
+      reachedAwaitingFeedback,
       reachedOffer,
       hired,
       rejected,
@@ -198,6 +206,12 @@ export const StatsView: React.FC = () => {
               step: 'Teste técnico',
               count: stageStats.reachedTest,
               pct: Math.round((stageStats.reachedTest / (stageStats.applied || 1)) * 100),
+              color: 'bg-[#e5a93b]',
+            },
+            {
+              step: 'Aguardando feedback',
+              count: stageStats.reachedAwaitingFeedback,
+              pct: Math.round((stageStats.reachedAwaitingFeedback / (stageStats.applied || 1)) * 100),
               color: 'bg-[#e5a93b]',
             },
             {
