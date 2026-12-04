@@ -136,7 +136,19 @@ export function computeSmartNotifications(
     const refDate = app.updatedDate || app.appliedDate;
     const elapsedDays = daysBetween(refDate, todayISO);
 
-    if (
+    if (app.status === 'aguardando_feedback' && elapsedDays >= 5) {
+      const id = `notif_feedback5_${app.id}_${refDate}`;
+      validAutoIds.add(id);
+      candidates.push({
+        id,
+        title: `Hora de cobrar feedback · ${app.company}`,
+        message: `Você está aguardando retorno da vaga de ${app.role} há ${elapsedDays} dias. Envie uma mensagem educada ao recrutador perguntando sobre os próximos passos.`,
+        timestamp: `Há ${elapsedDays}d`,
+        read: false,
+        type: 'update',
+        applicationId: app.id,
+      });
+    } else if (
       (app.status === 'entrevista' || app.status === 'teste_tecnico') &&
       elapsedDays >= 7
     ) {
@@ -174,6 +186,7 @@ export function computeSmartNotifications(
   const isAutoNotification = (id: string) =>
     id.startsWith('notif_evt_') ||
     id.startsWith('notif_followup7_') ||
+    id.startsWith('notif_feedback5_') ||
     id.startsWith('notif_stale14_');
 
   const toDeleteIds: string[] = [];

@@ -585,6 +585,7 @@ export const JobProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     em_analise: 'Em análise',
     entrevista: 'Entrevista',
     teste_tecnico: 'Teste técnico',
+    aguardando_feedback: 'Aguardando feedback',
     proposta: 'Proposta',
     aprovado: 'Aprovado',
     reprovado: 'Reprovado',

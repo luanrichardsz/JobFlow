@@ -30,11 +30,11 @@ export const StatsView: React.FC = () => {
     });
 
     const reachedInterview = applications.filter((a) =>
-      ['entrevista', 'teste_tecnico', 'proposta', 'aprovado'].includes(a.status)
+      ['entrevista', 'teste_tecnico', 'aguardando_feedback', 'proposta', 'aprovado'].includes(a.status)
     ).length;
 
     const reachedTest = applications.filter((a) =>
-      ['teste_tecnico', 'proposta', 'aprovado'].includes(a.status)
+      ['teste_tecnico', 'aguardando_feedback', 'proposta', 'aprovado'].includes(a.status)
     ).length;
 
     const reachedOffer = applications.filter((a) =>

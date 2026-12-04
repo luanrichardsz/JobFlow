@@ -28,6 +28,7 @@ const PIPELINE_STAGES: { label: string; statuses: ApplicationStatus[]; bar: stri
   { label: 'Em análise', statuses: ['em_analise'], bar: 'bg-[#a1a4aa]' },
   { label: 'Entrevista', statuses: ['entrevista'], bar: 'bg-[#e5a93b]' },
   { label: 'Teste técnico', statuses: ['teste_tecnico'], bar: 'bg-[#e5a93b]' },
+  { label: 'Aguardando feedback', statuses: ['aguardando_feedback'], bar: 'bg-[#e5a93b]' },
   { label: 'Proposta ou aprovado', statuses: ['proposta', 'aprovado'], bar: 'bg-[#3FBF8A]' },
   { label: 'Sem resposta', statuses: ['sem_resposta'], bar: 'bg-[#4a4d52]' },
   { label: 'Finalizado (reprov./desist.)', statuses: ['reprovado', 'desistencia'], bar: 'bg-[#e5484d]/70' },
@@ -68,6 +69,7 @@ export const DashboardView: React.FC = () => {
       a.status === 'em_analise' ||
       a.status === 'entrevista' ||
       a.status === 'teste_tecnico' ||
+      a.status === 'aguardando_feedback' ||
       a.status === 'proposta'
   ).length;
 
@@ -86,6 +88,7 @@ export const DashboardView: React.FC = () => {
       em_analise: 0,
       entrevista: 0,
       teste_tecnico: 0,
+      aguardando_feedback: 0,
       proposta: 0,
       aprovado: 0,
       reprovado: 0,

@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS public.job_applications (
       'em_analise',
       'entrevista',
       'teste_tecnico',
+      'aguardando_feedback',
       'proposta',
       'aprovado',
       'reprovado',

@@ -55,6 +55,13 @@ const KANBAN_COLUMNS: KanbanColumnDef[] = [
     defaultStatus: 'teste_tecnico',
   },
   {
+    id: 'aguardando_feedback',
+    title: 'Aguardando feedback',
+    statuses: ['aguardando_feedback'],
+    color: '#e5a93b',
+    defaultStatus: 'aguardando_feedback',
+  },
+  {
     id: 'proposta',
     title: 'Proposta',
     statuses: ['proposta'],
@@ -81,7 +88,8 @@ const NEXT_STAGE_MAP: Partial<Record<ApplicationStatus, ApplicationStatus>> = {
   candidatado: 'em_analise',
   em_analise: 'entrevista',
   entrevista: 'teste_tecnico',
-  teste_tecnico: 'proposta',
+  teste_tecnico: 'aguardando_feedback',
+  aguardando_feedback: 'proposta',
   proposta: 'aprovado',
 };
 
@@ -260,6 +268,9 @@ export const KanbanView: React.FC = () => {
               </option>
               <option value="teste_tecnico" className="bg-[#16181b] text-[#f4f5f6]">
                 Teste técnico
+              </option>
+              <option value="aguardando_feedback" className="bg-[#16181b] text-[#f4f5f6]">
+                Aguardando feedback
               </option>
               <option value="proposta" className="bg-[#16181b] text-[#f4f5f6]">
                 Proposta
