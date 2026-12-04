@@ -3,6 +3,7 @@ export type ApplicationStatus =
   | 'em_analise'
   | 'entrevista'
   | 'teste_tecnico'
+  | 'aguardando_feedback'
   | 'proposta'
   | 'aprovado'
   | 'reprovado'

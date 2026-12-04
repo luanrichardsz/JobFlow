@@ -228,6 +228,9 @@ export const ApplicationsListView: React.FC = () => {
               <option value="teste_tecnico" className="bg-[#16181b]">
                 Teste técnico
               </option>
+              <option value="aguardando_feedback" className="bg-[#16181b]">
+                Aguardando feedback
+              </option>
               <option value="proposta" className="bg-[#16181b]">
                 Proposta
               </option>

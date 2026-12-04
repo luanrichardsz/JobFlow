@@ -394,6 +394,7 @@ export const ApplicationFormModal: React.FC = () => {
                   <option value="em_analise" className="bg-[#16181b]">Em análise</option>
                   <option value="entrevista" className="bg-[#16181b]">Entrevista</option>
                   <option value="teste_tecnico" className="bg-[#16181b]">Teste técnico</option>
+                  <option value="aguardando_feedback" className="bg-[#16181b]">Aguardando feedback</option>
                   <option value="proposta" className="bg-[#16181b]">Proposta</option>
                   <option value="aprovado" className="bg-[#16181b]">Aprovado</option>
                   <option value="reprovado" className="bg-[#16181b]">Reprovado</option>

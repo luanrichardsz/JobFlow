@@ -45,6 +45,14 @@ export const STATUS_CONFIG: Record<
     dot: 'bg-[#e5a93b]',
     kanbanColumn: 'Teste técnico',
   },
+  aguardando_feedback: {
+    label: 'Aguardando feedback',
+    bg: 'bg-[#2b2414]',
+    text: 'text-[#e5a93b]',
+    border: 'border-[#4a3c1c]',
+    dot: 'bg-[#e5a93b]',
+    kanbanColumn: 'Aguardando feedback',
+  },
   proposta: {
     label: 'Proposta',
     bg: 'bg-[#13261d]',
